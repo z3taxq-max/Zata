@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZETA — ระบุวงเงินและแนบเอกสาร (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-lavender': '#A16CC5',
+        'brand-blossom': '#F8C7DF',
+        'brand-sky': '#C4E8FF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#78459B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F3DAFF',
+        'light-on-primary-container': '#2F004C',
+        'light-secondary': '#795367',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FECCE4',
+        'light-on-secondary-container': '#462638',
+        'light-tertiary': '#3E6073',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E3F3FF',
+        'light-on-tertiary-container': '#0D3446',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F3FF',
+        'light-on-background': '#22162F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EEDCFD',
+        'light-surface-container-low': '#FDFBFF',
+        'light-surface-container': '#F7EFFF',
+        'light-surface-container-high': '#F1E3FF',
+        'light-surface-container-highest': '#E7D4FA',
+        'light-on-surface': '#22162F',
+        'light-on-surface-variant': '#5C4F6B',
+        'light-outline': '#8B7D9B',
+        'light-outline-variant': '#E4D5F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Prompt"', 'sans-serif'],
+        'headline': ['"Prompt"', 'sans-serif'],
+        'title': ['"Prompt"', 'sans-serif'],
+        'body': ['"Prompt"', 'sans-serif'],
+        'label': ['"Prompt"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto px-gutter-md py-gutter-md gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div id="toast" class="fixed bottom-4 left-4 right-4 z-50 hidden items-center gap-gutter-sm bg-light-on-surface text-light-surface px-gutter-md py-3 rounded-lg shadow-lg">
+      <span class="material-symbols-outlined text-brand-blossom text-[18px]" aria-hidden="true">check_circle</span>
+      <span id="toast-text" class="font-label text-label-sm" data-design-text-token="label-sm">แจ้งเตือน</span>
+    </div>
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="window.location.href='./index.html'" aria-label="ย้อนกลับ" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <div class="text-center">
+        <p class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">ขั้นตอนที่ 2 จาก 2</p>
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">วงเงินและเอกสาร</h1>
+      </div>
+      <div class="w-10"></div>
+    </header>
+
+    <!-- Approved Limit Banner -->
+    <section class="bg-light-primary text-light-on-primary rounded-xl p-gutter-md flex items-center justify-between gap-gutter-sm shadow-sm">
+      <div>
+        <span class="font-label text-label-sm opacity-90 block" data-design-text-token="label-sm">วงเงินสูงสุดที่อนุมัติ</span>
+        <span id="approvedLimitDisplay" class="font-display text-display-lg-mobile tabular-nums" data-design-text-token="display-lg-mobile">฿400</span>
+      </div>
+      <span id="provinceBadgeDisplay" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface text-light-primary font-label text-label-sm" data-design-text-token="label-sm">
+        เขตไม่ระบุ
+      </span>
+    </section>
+
+    <!-- Blocked Alert Banner -->
+    <section id="blockedAlertBanner" hidden class="p-gutter-md rounded-xl bg-light-error-container border border-light-error text-light-on-error-container flex items-start gap-gutter-sm">
+      <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">block</span>
+      <div class="flex flex-col gap-0.5">
+        <strong class="font-title text-title-md">ไม่สามารถส่งข้อมูลได้</strong>
+        <p id="blockedAlertText" class="font-body text-label-sm">ผู้สมัครรายนี้เคยลงทะเบียนหรือถูกปฏิเสธคำขอแล้ว ไม่สามารถส่งข้อมูลซ้ำได้อีก</p>
+      </div>
+    </section>
+
+    <!-- Main Form -->
+    <main class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <form id="step2Form" class="flex flex-col gap-gutter-md">
+        <!-- Requested Amount -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="requestedAmount" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">จำนวนเงินที่ต้องการรับ (บาท) *</label>
+          <input id="requestedAmount" type="number" min="100" max="400" required placeholder="ระบุจำนวนเงินไม่เกินวงเงินอนุมัติ" class="w-full px-gutter-md py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-title text-title-md tabular-nums focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          <p id="limitHintText" class="font-body text-label-sm text-light-on-surface-variant">กรอกได้ตั้งแต่ ฿100 ถึงสูงสุด ฿400</p>
+          <div id="quickAmountButtons" class="flex flex-wrap items-center gap-gutter-xs pt-1"></div>
+        </div>
+
+        <!-- Detailed Address -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">ที่อยู่ปัจจุบันอย่างละเอียด *</span>
+          <textarea id="detailedAddress" rows="3" required placeholder="บ้านเลขที่ หมู่ ซอย ถนน ตำบล/แขวง อำเภอ/เขต รหัสไปรษณีย์" class="w-full px-gutter-md py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary"></textarea>
+        </label>
+
+        <!-- Document Uploads -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <h2 class="font-title text-title-md text-light-on-surface flex items-center gap-gutter-xs" data-design-text-token="title-md">
+            <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">folder_open</span>
+            แนบเอกสารประกอบ (3 รายการ)
+          </h2>
+
+          <!-- Doc 1 -->
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">1. รูปตัวเองคู่บัตรประชาชน *</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">บังคับ</span>
+            </div>
+            <p class="font-body text-label-sm text-light-on-surface-variant bg-light-surface-container p-2 rounded-sm" data-design-text-token="label-sm">
+              เขียนกำกับบนกระดาษ/ภาพว่า: <strong class="text-light-primary">&#34;ใช้สำหรับกู้เงินบ้าน zeta&#34;</strong>
+            </p>
+            <input id="doc1" type="file" accept="image/*" required onchange="previewFile(this, &#39;p1&#39;)" class="block w-full font-body text-label-sm text-light-on-surface-variant file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:bg-light-primary-container file:text-light-on-primary-container file:font-label file:text-label-sm cursor-pointer">
+            <span id="p1" class="hidden font-label text-label-sm text-success" data-design-text-token="label-sm"></span>
+          </div>
+
+          <!-- Doc 2 -->
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">2. รูปถ่ายบัตรประชาชน *</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">บังคับ</span>
+            </div>
+            <p class="font-body text-label-sm text-light-on-surface-variant bg-light-surface-container p-2 rounded-sm" data-design-text-token="label-sm">
+              เขียนกำกับบนกระดาษ/ภาพว่า: <strong class="text-light-primary">&#34;ใช้สำหรับกู้เงินบ้าน zeta&#34;</strong>
+            </p>
+            <input id="doc2" type="file" accept="image/*" required onchange="previewFile(this, &#39;p2&#39;)" class="block w-full font-body text-label-sm text-light-on-surface-variant file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:bg-light-primary-container file:text-light-on-primary-container file:font-label file:text-label-sm cursor-pointer">
+            <span id="p2" class="hidden font-label text-label-sm text-success" data-design-text-token="label-sm"></span>
+          </div>
+
+          <!-- Doc 3 -->
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">3. บัตรนักเรียน / นักศึกษา / พนักงาน *</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">บังคับ</span>
+            </div>
+            <input id="doc3" type="file" accept="image/*" required onchange="previewFile(this, &#39;p3&#39;)" class="block w-full font-body text-label-sm text-light-on-surface-variant file:mr-3 file:py-2 file:px-3 file:rounded-md file:border-0 file:bg-light-primary-container file:text-light-on-primary-container file:font-label file:text-label-sm cursor-pointer">
+            <span id="p3" class="hidden font-label text-label-sm text-success" data-design-text-token="label-sm"></span>
+          </div>
+        </div>
+
+        <button id="submitBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-lg">ยืนยันและบันทึกข้อมูลทั้งหมด</span>
+        </button>
+      </form>
+
+      <!-- Registration History & Status Card -->
+      <section id="submitStatusCard" hidden class="p-gutter-md rounded-xl bg-warning-container border border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-title text-title-md text-on-warning-container">ประวัติการลงทะเบียน</span>
+          <span id="submittedStatusBadge" class="px-3 py-1 rounded-full bg-light-surface text-on-warning-container font-label text-label-sm">รอตรวจสอบ</span>
+        </div>
+        <div class="text-body-md text-on-warning-container flex flex-col gap-1">
+          <span>รหัสอ้างอิง: <strong id="submittedId" class="font-mono">-</strong></span>
+          <span>ผู้สมัคร: <strong id="submittedName">-</strong></span>
+          <span>ยอดที่ขอรับ: <strong id="submittedAmount">฿0</strong></span>
+          <span>สถานะ: <strong id="submittedStatusText">รอตรวจสอบ</strong></span>
+        </div>
+        <button type="button" onclick="window.location.href='./index.html'" class="w-full py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg">
+          กลับไปหน้าแรก
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzrTPB_aKiKWEjnO03p1E8yzWSqAKpzELU1eRp1Okmi--aClOPmPJRPy-5aRfBqxZvc/exec";
+    let currentMaxLimit = 400;
+    let currentDraftRecord = {};
+
+    function normalizePhone(phone) {
+      return String(phone || "").replace(/[^0-9]/g, "");
+    }
+    function normalizeName(name) {
+      return String(name || "").trim().replace(/\s+/g, " ").toLowerCase();
+    }
+
+    function formatAreaLabel(rawProvince) {
+      const cleaned = String(rawProvince || "").trim();
+      if (!cleaned) return "เขตไม่ระบุ";
+      if (cleaned.startsWith("เขต")) return cleaned;
+      const withoutPrefix = cleaned.replace(/^(จังหวัด|จ\.?)\s*/u, "").trim();
+      return "เขต" + (withoutPrefix || cleaned);
+    }
+
+    function renderQuickAmountButtons(maxLimit) {
+      const safeMax = Math.max(100, Number(maxLimit) || 400);
+      currentMaxLimit = safeMax;
+      document.getElementById("approvedLimitDisplay").textContent = "฿" + safeMax.toLocaleString("th-TH");
+      const inputEl = document.getElementById("requestedAmount");
+      inputEl.max = safeMax;
+      inputEl.placeholder = `ระบุจำนวนเงินไม่เกิน ฿${safeMax.toLocaleString("th-TH")}`;
+      document.getElementById("limitHintText").textContent = `กรอกได้ตั้งแต่ ฿100 ถึงสูงสุด ฿${safeMax.toLocaleString("th-TH")}`;
+
+      const candidates = [
+        { val: 100, label: "ขั้นต่ำ ฿100", primary: false },
+        { val: Math.round((safeMax / 2) / 50) * 50, label: null, primary: false },
+        { val: safeMax, label: `เต็มวงเงิน ฿${safeMax.toLocaleString("th-TH")}`, primary: true }
+      ];
+
+      const uniqueButtons = [];
+      const seen = new Set();
+      candidates.forEach(item => {
+        if (item.val >= 100 && item.val <= safeMax && !seen.has(item.val)) {
+          seen.add(item.val);
+          uniqueButtons.push({
+            val: item.val,
+            label: item.label || `฿${item.val.toLocaleString("th-TH")}`,
+            primary: item.primary
+          });
+        }
+      });
+
+      document.getElementById("quickAmountButtons").innerHTML = uniqueButtons.map(btn => {
+        const cls = btn.primary
+          ? "px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm"
+          : "px-3 py-1 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm hover:bg-light-surface-container-high";
+        return `<button type="button" onclick="setAmount(${btn.val})" class="${cls}">${btn.label}</button>`;
+      }).join("");
+    }
+
+    function applyStep2BlockedUI(msg) {
+      if (msg) document.getElementById("blockedAlertText").textContent = msg;
+      document.getElementById("blockedAlertBanner").hidden = false;
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.classList.add("opacity-50", "cursor-not-allowed");
+    }
+
+    function clearStep2BlockedUI() {
+      document.getElementById("blockedAlertBanner").hidden = true;
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = false;
+      btn.classList.remove("opacity-50", "cursor-not-allowed");
+    }
+
+    async function fetchRegistrationState(phone, name) {
+      try {
+        const url = `${SCRIPT_URL}?action=checkRegistration&phone=${encodeURIComponent(phone)}&name=${encodeURIComponent(name)}&t=${Date.now()}`;
+        const res = await fetch(url, { method: "GET", cache: "no-store" });
+        return await res.json();
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function canRequestTopup(record) {
+      if (!record || typeof record !== "object") return false;
+      const status = String(record.status || "");
+      const limit = Number(record.limit || 0);
+      const requested = Number(record.requested || 0);
+      if (status === "อนุญาตเพิ่มวงเงิน" || status === "ขอเพิ่มวงเงินได้") return true;
+      if (limit > 0 && limit > requested && status !== "ปฏิเสธ" && status !== "ปฏิเสธคำขอ") return true;
+      return false;
+    }
+
+    function lockStep2FormAsSubmitted(record) {
+      document.getElementById("submittedId").textContent = record.id || "-";
+      document.getElementById("submittedName").textContent = record.name || "-";
+      document.getElementById("submittedAmount").textContent = "฿" + Number(record.requested || 0).toLocaleString("th-TH");
+      document.getElementById("submittedStatusBadge").textContent = record.status || "รอตรวจสอบ";
+      document.getElementById("submittedStatusText").textContent = record.status || "รอตรวจสอบ";
+      document.getElementById("submitStatusCard").hidden = false;
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.classList.add("opacity-50", "cursor-not-allowed");
+      Array.from(document.getElementById("step2Form").elements).forEach(el => {
+        if (el.id !== "submitBtn") el.disabled = true;
+      });
+    }
+
+    (async function initDraft() {
+      let limitVal = 400;
+      try {
+        const draft = JSON.parse(localStorage.getItem("zeta_draft_applicant") || "{}");
+        currentDraftRecord = draft;
+        if (Number(draft.limit) > 0) {
+          limitVal = Number(draft.limit);
+        }
+        renderQuickAmountButtons(limitVal);
+
+        if (draft.province) {
+          document.getElementById("provinceBadgeDisplay").textContent = formatAreaLabel(draft.province);
+        }
+        if (draft.phone || draft.name) {
+          const checkData = await fetchRegistrationState(draft.phone || "", draft.name || "");
+          const rec = checkData && checkData.record ? checkData.record : null;
+          if (rec) {
+            currentDraftRecord = { ...draft, ...rec };
+            if (Number(rec.limit) > 0) {
+              renderQuickAmountButtons(Number(rec.limit));
+            }
+          }
+          const isBlocked = Boolean(checkData && (checkData.blocked || checkData.exists));
+          if (isBlocked && !canRequestTopup(rec)) {
+            applyStep2BlockedUI("ผู้สมัครรายนี้เคยลงทะเบียนหรือถูกปฏิเสธคำขอแล้ว ไม่สามารถส่งข้อมูลซ้ำได้อีก");
+          } else {
+            clearStep2BlockedUI();
+          }
+        }
+      } catch (err) {
+        renderQuickAmountButtons(limitVal);
+      }
+    })();
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => { toast.classList.add("hidden"); toast.classList.remove("flex"); }, 2600);
+    }
+    function setAmount(val) {
+      const capped = Math.min(Number(val) || 100, currentMaxLimit);
+      document.getElementById("requestedAmount").value = capped;
+    }
+    function previewFile(input, id) {
+      const el = document.getElementById(id);
+      if (input.files && input.files[0]) {
+        el.textContent = "✓ แนบแล้ว: " + input.files[0].name;
+        el.classList.remove("hidden");
+      }
+    }
+
+    async function sendApplicationToSheet(payload) {
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "create", ...payload })
+        });
+        return await res.json();
+      } catch (err) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "create", ...payload })
+          });
+          return { ok: true };
+        } catch (e) {
+          return { ok: false };
+        }
+      }
+    }
+
+    document.getElementById("step2Form").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+
+      const draft = JSON.parse(localStorage.getItem("zeta_draft_applicant") || "{}");
+      const checkData = await fetchRegistrationState(draft.phone || "", draft.name || "");
+      const rec = checkData && checkData.record ? checkData.record : null;
+      const effectiveLimit = (rec && Number(rec.limit) > 0)
+        ? Number(rec.limit)
+        : (Number(draft.limit) > 0 ? Number(draft.limit) : currentMaxLimit);
+
+      if (checkData && (checkData.blocked || checkData.exists) && !canRequestTopup(rec)) {
+        applyStep2BlockedUI("ผู้สมัครรายนี้เคยลงทะเบียนหรือถูกปฏิเสธคำขอแล้ว ไม่สามารถส่งข้อมูลซ้ำได้อีก");
+        showToast("ไม่สามารถส่งข้อมูลซ้ำได้อีก");
+        return;
+      }
+
+      const rawReq = Number(document.getElementById("requestedAmount").value) || 0;
+      if (rawReq > effectiveLimit) {
+        showToast(`จำนวนเงินต้องไม่เกินวงเงินที่อนุมัติ ฿${effectiveLimit.toLocaleString("th-TH")}`);
+        btn.disabled = false;
+        return;
+      }
+
+      const newRecord = {
+        id: (rec && rec.id) || draft.id || ("ZETA-" + Date.now().toString().slice(-6)),
+        name: draft.name || (rec && rec.name) || "-",
+        age: draft.age || (rec && rec.age) || 0,
+        phone: draft.phone || (rec && rec.phone) || "-",
+        province: draft.province || (rec && rec.province) || "-",
+        work: draft.work || (rec && rec.work) || "-",
+        income: draft.income || (rec && rec.income) || 0,
+        requested: rawReq,
+        limit: effectiveLimit,
+        repay: draft.repay || (rec && rec.repay) || "-",
+        address: document.getElementById("detailedAddress").value.trim(),
+        status: "รอตรวจสอบ"
+      };
+
+      const syncRes = await sendApplicationToSheet(newRecord);
+      if (syncRes && syncRes.blocked && !canRequestTopup(rec)) {
+        applyStep2BlockedUI(syncRes.error || "ผู้สมัครรายนี้เคยลงทะเบียนหรือถูกปฏิเสธคำขอแล้ว ไม่สามารถส่งข้อมูลซ้ำได้อีก");
+        showToast("ไม่สามารถส่งข้อมูลซ้ำได้อีก");
+        return;
+      }
+
+      try {
+        const apps = JSON.parse(localStorage.getItem("zeta_applications") || "[]");
+        const idx = apps.findIndex(a => a.id === newRecord.id);
+        if (idx >= 0) apps[idx] = newRecord;
+        else apps.unshift(newRecord);
+        localStorage.setItem("zeta_applications", JSON.stringify(apps));
+        localStorage.setItem("zeta_submitted_user", JSON.stringify({
+          id: newRecord.id,
+          name: normalizeName(newRecord.name),
+          phone: normalizePhone(newRecord.phone),
+          status: newRecord.status
+        }));
+      } catch (err) {}
+
+      lockStep2FormAsSubmitted(newRecord);
+      showToast("บันทึกข้อมูลและแสดงประวัติการลงทะเบียนเรียบร้อยแล้ว");
+    });
+  </script>
+
+
+</body></html>

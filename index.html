@@ -1,0 +1,621 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZETA — ประเมินคุณสมบัติ (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-lavender': '#A16CC5',
+        'brand-blossom': '#F8C7DF',
+        'brand-sky': '#C4E8FF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#78459B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F3DAFF',
+        'light-on-primary-container': '#2F004C',
+        'light-secondary': '#795367',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FECCE4',
+        'light-on-secondary-container': '#462638',
+        'light-tertiary': '#3E6073',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E3F3FF',
+        'light-on-tertiary-container': '#0D3446',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F3FF',
+        'light-on-background': '#22162F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EEDCFD',
+        'light-surface-container-low': '#FDFBFF',
+        'light-surface-container': '#F7EFFF',
+        'light-surface-container-high': '#F1E3FF',
+        'light-surface-container-highest': '#E7D4FA',
+        'light-on-surface': '#22162F',
+        'light-on-surface-variant': '#5C4F6B',
+        'light-outline': '#8B7D9B',
+        'light-outline-variant': '#E4D5F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Prompt"', 'sans-serif'],
+        'headline': ['"Prompt"', 'sans-serif'],
+        'title': ['"Prompt"', 'sans-serif'],
+        'body': ['"Prompt"', 'sans-serif'],
+        'label': ['"Prompt"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto px-gutter-md py-gutter-md gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-4 left-4 right-4 z-50 hidden items-center gap-gutter-sm bg-light-on-surface text-light-surface px-gutter-md py-3 rounded-lg shadow-lg">
+      <span class="material-symbols-outlined text-brand-blossom text-[18px]" aria-hidden="true">auto_awesome</span>
+      <span id="toast-text" class="font-label text-label-sm" data-design-text-token="label-sm">แจ้งเตือน</span>
+    </div>
+
+    <!-- Top App Bar -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield_person</span>
+        </div>
+        <div>
+          <p class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">ZETA PRIVATE PORTAL</p>
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">ZETA</h1>
+        </div>
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">สำหรับผู้สมัคร</span>
+    </header>
+
+    <!-- Stepper Indicator -->
+    <nav aria-label="ขั้นตอนการสมัคร" class="bg-light-surface border border-light-outline-variant rounded-lg p-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">1</span>
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">ประเมินคุณสมบัติ</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">1 จาก 2</span>
+      </div>
+    </nav>
+
+    <!-- Registration History Card (แสดงเมื่อเคยกรอกแล้ว) -->
+    <section id="historyCard" hidden class="p-gutter-md rounded-xl bg-light-error-container border border-light-error text-light-on-error-container flex flex-col gap-gutter-xs shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-title text-title-md flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+          ประวัติการลงทะเบียน
+        </span>
+        <span id="historyStatusBadge" class="px-2.5 py-0.5 rounded-full bg-light-surface text-light-on-error-container font-label text-label-sm">-</span>
+      </div>
+      <p id="historyDescText" class="font-body text-label-sm">ตรวจพบว่าเคยลงทะเบียนในระบบแล้ว จึงไม่สามารถกรอกข้อมูลซ้ำได้อีก</p>
+      <div class="text-label-sm flex flex-col gap-0.5 pt-1 border-t border-light-error/30">
+        <span>รหัสอ้างอิง: <strong id="historyId" class="font-mono">-</strong></span>
+        <span>ผู้สมัคร: <strong id="historyName">-</strong></span>
+        <span>เบอร์โทร: <strong id="historyPhone">-</strong></span>
+        <span>สถานะล่าสุด: <strong id="historyStatusText">-</strong></span>
+      </div>
+    </section>
+
+    <!-- Main Form Card -->
+    <main class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">ข้อมูลผู้สมัครเบื้องต้น</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">ทราบวงเงินอนุมัติสูงสุดทันทีหลังกรอกข้อมูล</p>
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="resetForm()" aria-label="ล้างข้อมูล" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+        </button>
+      </div>
+
+      <form id="zetaForm" class="flex flex-col gap-gutter-md">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">ชื่อ - นามสกุล *</span>
+          <input id="name" type="text" required placeholder="ชื่อจริงและนามสกุล" class="w-full px-gutter-md py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">อายุ (ปี) *</span>
+            <input id="age" type="number" min="17" max="120" required placeholder="17 ปีขึ้นไป" class="w-full px-gutter-md py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md tabular-nums focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">เบอร์โทรศัพท์ *</span>
+            <input id="phone" type="tel" required placeholder="0812345678" class="w-full px-gutter-md py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md tabular-nums focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">สถานที่ทำงาน / สถานศึกษา *</span>
+          <input id="work" type="text" required placeholder="ระบุชื่อบริษัท หรือโรงเรียน/มหาวิทยาลัย" class="w-full px-gutter-md py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">รายได้/เดือน (บาท) *</span>
+            <input id="income" type="number" min="0" required placeholder="รายได้สุทธิ" class="w-full px-gutter-md py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md tabular-nums focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">จังหวัด *</span>
+            <select id="address" required class="w-full px-3 py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option value="" disabled selected>เลือกจังหวัด</option>
+              <option value="กระบี่">กระบี่</option>
+              <option value="กรุงเทพมหานคร">กรุงเทพมหานคร</option>
+              <option value="กาญจนบุรี">กาญจนบุรี</option>
+              <option value="กาฬสินธุ์">กาฬสินธุ์</option>
+              <option value="กำแพงเพชร">กำแพงเพชร</option>
+              <option value="ขอนแก่น">ขอนแก่น</option>
+              <option value="จันทบุรี">จันทบุรี</option>
+              <option value="ฉะเชิงเทรา">ฉะเชิงเทรา</option>
+              <option value="ชลบุรี">ชลบุรี</option>
+              <option value="ชัยนาท">ชัยนาท</option>
+              <option value="ชัยภูมิ">ชัยภูมิ</option>
+              <option value="ชุมพร">ชุมพร</option>
+              <option value="เชียงราย">เชียงราย</option>
+              <option value="เชียงใหม่">เชียงใหม่</option>
+              <option value="ตรัง">ตรัง</option>
+              <option value="ตราด">ตราด</option>
+              <option value="ตาก">ตาก</option>
+              <option value="นครนายก">นครนายก</option>
+              <option value="นครปฐม">นครปฐม</option>
+              <option value="นครพนม">นครพนม</option>
+              <option value="นครราชสีมา">นครราชสีมา</option>
+              <option value="นครศรีธรรมราช">นครศรีธรรมราช</option>
+              <option value="นครสวรรค์">นครสวรรค์</option>
+              <option value="นนทบุรี">นนทบุรี</option>
+              <option value="นราธิวาส">นราธิวาส</option>
+              <option value="น่าน">น่าน</option>
+              <option value="บึงกาฬ">บึงกาฬ</option>
+              <option value="บุรีรัมย์">บุรีรัมย์</option>
+              <option value="ปทุมธานี">ปทุมธานี</option>
+              <option value="ประจวบคีรีขันธ์">ประจวบคีรีขันธ์</option>
+              <option value="ปราจีนบุรี">ปราจีนบุรี</option>
+              <option value="ปัตตานี">ปัตตานี</option>
+              <option value="พระนครศรีอยุธยา">พระนครศรีอยุธยา</option>
+              <option value="พะเยา">พะเยา</option>
+              <option value="พังงา">พังงา</option>
+              <option value="พัทลุง">พัทลุง</option>
+              <option value="พิจิตร">พิจิตร</option>
+              <option value="พิษณุโลก">พิษณุโลก</option>
+              <option value="เพชรบุรี">เพชรบุรี</option>
+              <option value="เพชรบูรณ์">เพชรบูรณ์</option>
+              <option value="แพร่">แพร่</option>
+              <option value="ภูเก็ต">ภูเก็ต</option>
+              <option value="มหาสารคาม">มหาสารคาม</option>
+              <option value="มุกดาหาร">มุกดาหาร</option>
+              <option value="แม่ฮ่องสอน">แม่ฮ่องสอน</option>
+              <option value="ยโสธร">ยโสธร</option>
+              <option value="ยะลา">ยะลา</option>
+              <option value="ร้อยเอ็ด">ร้อยเอ็ด</option>
+              <option value="ระนอง">ระนอง</option>
+              <option value="ระยอง">ระยอง</option>
+              <option value="ราชบุรี">ราชบุรี</option>
+              <option value="ลพบุรี">ลพบุรี</option>
+              <option value="ลำปาง">ลำปาง</option>
+              <option value="ลำพูน">ลำพูน</option>
+              <option value="เลย">เลย</option>
+              <option value="ศรีสะเกษ">ศรีสะเกษ</option>
+              <option value="สกลนคร">สกลนคร</option>
+              <option value="สงขลา">สงขลา</option>
+              <option value="สตูล">สตูล</option>
+              <option value="สมุทรปราการ">สมุทรปราการ</option>
+              <option value="สมุทรสงคราม">สมุทรสงคราม</option>
+              <option value="สมุทรสาคร">สมุทรสาคร</option>
+              <option value="สระแก้ว">สระแก้ว</option>
+              <option value="สระบุรี">สระบุรี</option>
+              <option value="สิงห์บุรี">สิงห์บุรี</option>
+              <option value="สุโขทัย">สุโขทัย</option>
+              <option value="สุพรรณบุรี">สุพรรณบุรี</option>
+              <option value="สุราษฎร์ธานี">สุราษฎร์ธานี</option>
+              <option value="สุรินทร์">สุรินทร์</option>
+              <option value="หนองคาย">หนองคาย</option>
+              <option value="หนองบัวลำภู">หนองบัวลำภู</option>
+              <option value="อ่างทอง">อ่างทอง</option>
+              <option value="อำนาจเจริญ">อำนาจเจริญ</option>
+              <option value="อุดรธานี">อุดรธานี</option>
+              <option value="อุตรดิตถ์">อุตรดิตถ์</option>
+              <option value="อุทัยธานี">อุทัยธานี</option>
+              <option value="อุบลราชธานี">อุบลราชธานี</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">วันที่ต้องการชำระคืน *</span>
+          <input id="repay" type="date" required class="w-full px-gutter-md py-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md focus:bg-light-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </label>
+
+        <label class="flex items-start gap-gutter-sm p-3 rounded-lg bg-light-surface-container border border-light-outline-variant cursor-pointer">
+          <input id="consent" type="checkbox" required class="mt-0.5 w-4 h-4 rounded text-light-primary focus:ring-light-primary">
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            ฉันยืนยันว่าอายุ 17 ปีขึ้นไป และยินยอมให้ประมวลผลข้อมูลเพื่อการพิจารณา
+          </span>
+        </label>
+
+        <button id="assessBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calculate</span>
+          <span data-design-text-token="label-lg">ประเมินคุณสมบัติ</span>
+        </button>
+      </form>
+
+      <!-- Live Assessment Result Card -->
+      <section id="result" class="p-gutter-md rounded-xl bg-light-surface-container border border-light-outline-variant flex flex-col items-center text-center gap-gutter-sm">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+          <span id="statusText" data-design-text-token="label-sm">รอการประเมิน</span>
+        </span>
+
+        <div class="w-full py-3 px-gutter-md rounded-lg bg-light-surface border border-light-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">วงเงินสูงสุดที่อนุมัติ</span>
+          <div id="amount" class="font-display text-display-lg-mobile text-light-primary tabular-nums" data-design-text-token="display-lg-mobile">-</div>
+        </div>
+
+        <p id="detail" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          กรอกข้อมูลด้านบนให้ครบถ้วนแล้วกดประเมินคุณสมบัติ
+        </p>
+        <p id="days" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm"></p>
+
+        <div class="w-full grid grid-cols-1 gap-gutter-sm pt-gutter-xs">
+          <button id="nextStepBtn" type="button" onclick="goNextStep()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">ดำเนินการขั้นต่อไป</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+          <button type="button" onclick="showToast(&#39;คัดลอกสรุปผลการประเมินแล้ว&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">content_copy</span>
+            <span data-design-text-token="label-lg">คัดลอกสรุปผล</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center py-2">
+      <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">บ้าน ZETA © 2026 • ระบบประเมินและจัดเก็บข้อมูล</p>
+    </footer>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzrTPB_aKiKWEjnO03p1E8yzWSqAKpzELU1eRp1Okmi--aClOPmPJRPy-5aRfBqxZvc/exec";
+    let isDuplicateBlocked = false;
+
+    function normalizePhone(phone) {
+      return String(phone || "").replace(/[^0-9]/g, "");
+    }
+    function normalizeName(name) {
+      return String(name || "").trim().replace(/\s+/g, " ").toLowerCase();
+    }
+    function toNum(val) {
+      const n = Number(String(val ?? 0).replace(/[^0-9.-]+/g, ""));
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function canRequestTopup(record) {
+      if (!record || typeof record !== "object") return false;
+      const status = String(record.status || "");
+      const limit = toNum(record.limit);
+      const requested = toNum(record.requested);
+      if (status === "อนุญาตเพิ่มวงเงิน" || status === "ขอเพิ่มวงเงินได้") return true;
+      if (limit > 0 && limit > requested && status !== "ปฏิเสธ" && status !== "ปฏิเสธคำขอ") return true;
+      return false;
+    }
+
+    function findExistingLocally(phone, name) {
+      const targetPhone = normalizePhone(phone);
+      const targetName = normalizeName(name);
+      if (!targetPhone && (!targetName || targetName === "-")) return null;
+      try {
+        const apps = JSON.parse(localStorage.getItem("zeta_applications") || "[]");
+        const found = apps.find(a =>
+          (targetPhone && normalizePhone(a.phone) === targetPhone) ||
+          (targetName && normalizeName(a.name) === targetName)
+        );
+        if (found) {
+          return {
+            id: found.id || "-",
+            name: found.name || name || "-",
+            phone: found.phone || phone || "-",
+            status: found.status || "รอตรวจสอบ",
+            limit: toNum(found.limit),
+            requested: toNum(found.requested),
+            province: found.province || "",
+            work: found.work || "",
+            age: found.age || "",
+            income: toNum(found.income),
+            repay: found.repay || ""
+          };
+        }
+
+        const blacklist = JSON.parse(localStorage.getItem("zeta_rejected_blacklist") || "[]");
+        const isBlacklisted = blacklist.some(b =>
+          (targetPhone && b.phone && b.phone === targetPhone) ||
+          (targetName && b.name && b.name === targetName)
+        );
+        if (isBlacklisted) {
+          return { id: "-", name: name || "-", phone: phone || "-", status: "ปฏิเสธคำขอ", limit: 0, requested: 0 };
+        }
+
+        const submittedLock = JSON.parse(localStorage.getItem("zeta_submitted_user") || "null");
+        if (submittedLock && (
+          (targetPhone && submittedLock.phone === targetPhone) ||
+          (targetName && submittedLock.name === targetName)
+        )) {
+          return submittedLock;
+        }
+      } catch (err) {}
+      return null;
+    }
+
+    async function checkExistingRegistration(phone, name) {
+      try {
+        const url = `${SCRIPT_URL}?action=checkRegistration&phone=${encodeURIComponent(phone)}&name=${encodeURIComponent(name)}&t=${Date.now()}`;
+        const res = await fetch(url, { method: "GET", cache: "no-store" });
+        const data = await res.json();
+        if (data && (data.exists || data.blocked)) {
+          return data.record || { id: "-", name: name || "-", phone: phone || "-", status: "รอตรวจสอบ" };
+        }
+      } catch (err) {}
+      return findExistingLocally(phone, name);
+    }
+
+    function showHistoryAndBlock(record) {
+      isDuplicateBlocked = true;
+      document.getElementById("historyCard").hidden = false;
+      document.getElementById("historyId").textContent = record.id || "-";
+      document.getElementById("historyName").textContent = record.name || "-";
+      document.getElementById("historyPhone").textContent = record.phone || "-";
+      document.getElementById("historyStatusBadge").textContent = record.status || "บันทึกแล้ว";
+      document.getElementById("historyStatusText").textContent = record.status || "บันทึกแล้ว";
+      document.getElementById("historyDescText").textContent = "ตรวจพบว่าเคยลงทะเบียนในระบบแล้ว จึงไม่สามารถกรอกข้อมูลซ้ำได้อีก";
+
+      document.getElementById("statusText").textContent = "เคยลงทะเบียนแล้ว (ห้ามกรอกซ้ำ)";
+      document.getElementById("amount").textContent = "-";
+      document.getElementById("detail").textContent = "พบประวัติการลงทะเบียนในระบบแล้ว ไม่สามารถกรอกซ้ำได้อีก";
+
+      const nextBtn = document.getElementById("nextStepBtn");
+      nextBtn.disabled = true;
+      nextBtn.classList.add("opacity-50", "cursor-not-allowed");
+    }
+
+    function applyTopupAvailableUI(record, fallbackDraft) {
+      isDuplicateBlocked = false;
+      const effectiveLimit = Math.max(toNum(record.limit), toNum(fallbackDraft && fallbackDraft.limit));
+      document.getElementById("historyCard").hidden = false;
+      document.getElementById("historyId").textContent = record.id || (fallbackDraft && fallbackDraft.id) || "-";
+      document.getElementById("historyName").textContent = record.name || (fallbackDraft && fallbackDraft.name) || "-";
+      document.getElementById("historyPhone").textContent = record.phone || (fallbackDraft && fallbackDraft.phone) || "-";
+      document.getElementById("historyStatusBadge").textContent = record.status || "ขอเพิ่มวงเงินได้";
+      document.getElementById("historyStatusText").textContent = record.status || "ขอเพิ่มวงเงินได้";
+      document.getElementById("historyDescText").textContent = "ได้รับสิทธิ์ปรับ/ขอเพิ่มวงเงิน สามารถกดดำเนินการขั้นต่อไปเพื่อทำรายการได้ทันที";
+
+      document.getElementById("statusText").textContent = "พร้อมทำรายการขอเพิ่มวงเงิน";
+      document.getElementById("amount").textContent = effectiveLimit > 0 ? "฿" + effectiveLimit.toLocaleString("th-TH") : "-";
+      document.getElementById("detail").textContent = `วงเงินสูงสุดที่ปรับให้ล่าสุดคือ ฿${effectiveLimit.toLocaleString("th-TH")} กดดำเนินการขั้นต่อไปได้เลย`;
+
+      const nextBtn = document.getElementById("nextStepBtn");
+      nextBtn.disabled = false;
+      nextBtn.classList.remove("opacity-50", "cursor-not-allowed");
+
+      try {
+        const mergedDraft = {
+          ...(fallbackDraft || {}),
+          id: record.id || (fallbackDraft && fallbackDraft.id) || ("ZETA-" + Date.now().toString().slice(-6)),
+          name: record.name || (fallbackDraft && fallbackDraft.name) || "",
+          phone: record.phone || (fallbackDraft && fallbackDraft.phone) || "",
+          age: record.age || (fallbackDraft && fallbackDraft.age) || 0,
+          work: record.work || (fallbackDraft && fallbackDraft.work) || "",
+          income: toNum(record.income) || toNum(fallbackDraft && fallbackDraft.income),
+          province: record.province || (fallbackDraft && fallbackDraft.province) || "",
+          repay: record.repay || (fallbackDraft && fallbackDraft.repay) || "",
+          limit: effectiveLimit,
+          status: record.status || "รอตรวจสอบ"
+        };
+        localStorage.setItem("zeta_draft_applicant", JSON.stringify(mergedDraft));
+      } catch (err) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => { toast.classList.add("hidden"); toast.classList.remove("flex"); }, 2600);
+    }
+
+    function resetForm() {
+      document.getElementById("zetaForm").reset();
+      isDuplicateBlocked = false;
+      document.getElementById("historyCard").hidden = true;
+      document.getElementById("historyDescText").textContent = "ตรวจพบว่าเคยลงทะเบียนในระบบแล้ว จึงไม่สามารถกรอกข้อมูลซ้ำได้อีก";
+      const nextBtn = document.getElementById("nextStepBtn");
+      nextBtn.disabled = false;
+      nextBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      showToast("ล้างข้อมูลแบบฟอร์มเรียบร้อยแล้ว");
+    }
+
+    function goNextStep() {
+      if (isDuplicateBlocked) {
+        showToast("พบประวัติการลงทะเบียนแล้ว ไม่สามารถกรอกซ้ำได้อีก");
+        return;
+      }
+      window.location.href = "./documents.html";
+    }
+
+    async function syncDraftToSheet(draft) {
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "draft", ...draft })
+        });
+        return await res.json();
+      } catch (err) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "draft", ...draft })
+          });
+          return { ok: true };
+        } catch (e) {
+          return { ok: false };
+        }
+      }
+    }
+
+    document.getElementById("zetaForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const assessBtn = document.getElementById("assessBtn");
+      assessBtn.disabled = true;
+
+      const nameVal = document.getElementById("name").value.trim();
+      const phoneVal = document.getElementById("phone").value.trim();
+      const age = Number(document.getElementById("age").value);
+      const income = Number(document.getElementById("income").value);
+      const province = document.getElementById("address").value.trim();
+      const workVal = document.getElementById("work").value.trim();
+      const repayVal = document.getElementById("repay").value;
+
+      const isCR = province.includes("เชียงราย");
+      let limit = 0, status = "ไม่เข้าเกณฑ์", detail = "รายได้ยังไม่ถึงเกณฑ์ขั้นต่ำ";
+      if (age >= 17) {
+        if (isCR) {
+          if ((age < 18 && income >= 2500) || (age >= 18 && income >= 4000)) {
+            limit = 1000; status = "ผ่านเกณฑ์พิเศษ (เขตเชียงราย)";
+            detail = "พื้นที่เชียงรายได้รับสิทธิ์วงเงินพิเศษสูงสุด";
+          }
+        } else {
+          if (age < 18 && income >= 3000) { limit = 400; status = "ผ่านเกณฑ์"; detail = "อายุต่ำกว่า 18 ปี รายได้ขั้นต่ำ 3,000 บาท"; }
+          else if (age >= 18 && income >= 5000) { limit = 500; status = "ผ่านเกณฑ์"; detail = "อายุ 18 ปีขึ้นไป รายได้ขั้นต่ำ 5,000 บาท"; }
+        }
+      }
+
+      const recordId = "ZETA-" + Date.now().toString().slice(-6);
+      const draft = {
+        id: recordId,
+        name: nameVal,
+        age,
+        phone: phoneVal,
+        work: workVal,
+        income,
+        province,
+        limit,
+        status,
+        repay: repayVal
+      };
+
+      const existing = await checkExistingRegistration(phoneVal, nameVal);
+      if (existing) {
+        if (canRequestTopup(existing)) {
+          applyTopupAvailableUI(existing, draft);
+          assessBtn.disabled = false;
+          showToast("เปิดสิทธิ์ทำรายการขอเพิ่มวงเงินเรียบร้อยแล้ว");
+          return;
+        }
+        showHistoryAndBlock(existing);
+        assessBtn.disabled = false;
+        showToast("พบประวัติการลงทะเบียนแล้ว ไม่สามารถกรอกซ้ำได้อีก");
+        return;
+      }
+
+      isDuplicateBlocked = false;
+      document.getElementById("historyCard").hidden = true;
+      document.getElementById("historyDescText").textContent = "ตรวจพบว่าเคยลงทะเบียนในระบบแล้ว จึงไม่สามารถกรอกข้อมูลซ้ำได้อีก";
+      const nextBtn = document.getElementById("nextStepBtn");
+      nextBtn.disabled = false;
+      nextBtn.classList.remove("opacity-50", "cursor-not-allowed");
+
+      document.getElementById("statusText").textContent = status;
+      document.getElementById("amount").textContent = limit > 0 ? "฿" + limit.toLocaleString("th-TH") : "-";
+      document.getElementById("detail").textContent = detail;
+
+      try {
+        localStorage.setItem("zeta_draft_applicant", JSON.stringify(draft));
+      } catch (err) {}
+
+      const syncRes = await syncDraftToSheet(draft);
+      if (syncRes && (syncRes.exists || syncRes.blocked)) {
+        const rec = syncRes.record || { id: recordId, name: nameVal, phone: phoneVal, status: "บันทึกแล้ว" };
+        if (canRequestTopup(rec)) {
+          applyTopupAvailableUI(rec, draft);
+          assessBtn.disabled = false;
+          return;
+        }
+        showHistoryAndBlock(rec);
+        assessBtn.disabled = false;
+        return;
+      }
+
+      assessBtn.disabled = false;
+      showToast("ประเมินคุณสมบัติและส่งข้อมูลเข้าชีตเรียบร้อยแล้ว");
+    });
+  </script>
+
+
+</body></html>
